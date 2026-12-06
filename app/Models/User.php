@@ -18,20 +18,11 @@ class User extends Authenticatable
         'password',
     ];
 
-    protected $hidden = [
-        'password',
-    ];
-
     protected function casts(): array
     {
-        return [
-            'password' => 'hashed',
-        ];
+        return [];
     }
 
-    /**
-     * Disable remember_token lookups since the users table only stores id, name, and password.
-     */
     public function getRememberTokenName(): string
     {
         return '';
