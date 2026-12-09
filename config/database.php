@@ -60,11 +60,13 @@ return [
             'strict' => true,
             'engine' => null,
             'options' => extension_loaded('pdo_mysql') ? array_filter([
-                   Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA') ? base_path(env('MYSQL_ATTR_SSL_CA')) : null,
-               ]) : [],
-            // 'options' => extension_loaded('pdo_mysql') ? array_filter([
-            //     Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
-            // ]) : [],
+                (PHP_VERSION_ID >= 80500 ? \Pdo\Mysql::ATTR_SSL_CA : \PDO::MYSQL_ATTR_SSL_CA) => env(
+                    'MYSQL_ATTR_SSL_CA',
+                    file_exists(base_path('certs/isrgrootx1.pem'))
+                        ? base_path('certs/isrgrootx1.pem')
+                        : '/etc/ssl/certs/ca-certificates.crt'
+                ),
+            ]) : [],
         ],
 
         'mariadb' => [
