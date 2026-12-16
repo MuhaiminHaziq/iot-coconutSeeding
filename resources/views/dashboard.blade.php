@@ -68,7 +68,7 @@
     </main>
 
     <footer class="relative z-10 text-center text-[11px] text-slate-500 py-6">
-        SGG CN16 Farm, Selangor &bull; Coconut Nursery Automation System
+        haziq orang subang bestari &bull; Coconut Nursery Automation System
     </footer>
 
     @livewireScripts
