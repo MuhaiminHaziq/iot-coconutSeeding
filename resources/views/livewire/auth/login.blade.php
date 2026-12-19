@@ -32,7 +32,7 @@
         }
     </style>
 </head>
-<body class="bg-[#f7f3ea] dark:bg-[#06110b] text-stone-800 dark:text-stone-100 min-h-screen flex flex-col justify-between selection:bg-emerald-500 selection:text-white relative overflow-hidden transition-colors duration-300">
+<body class="bg-[#f7f3ea] dark:bg-[#06110b] text-stone-800 dark:text-stone-100 min-h-screen flex flex-col justify-between selection:bg-emerald-500 selection:text-white relative overflow-x-hidden transition-colors duration-300">
 
     @include('partials.coconut-bg')
 
@@ -66,8 +66,10 @@
         </div>
     </header>
 
-    {{-- Main Centered Frosted Coconut Card --}}
-    <main class="relative z-10 flex-1 flex items-center justify-center px-4 py-8">
+    {{-- Main Content: Login Card + Team Credits --}}
+    <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-8 space-y-12">
+
+        {{-- Centered Frosted Coconut Login Card --}}
         <div class="w-full max-w-[400px]">
             <div class="bg-white/85 dark:bg-[#0c1d14]/85 backdrop-blur-2xl rounded-[28px] border border-stone-200/90 dark:border-[#e8d8be]/[0.1] shadow-[0_24px_60px_-15px_rgba(68,51,34,0.14)] dark:shadow-[inset_0_1px_0_0_rgba(232,216,190,0.08),0_25px_70px_-15px_rgba(0,0,0,0.75)] p-8 sm:p-10 transition-colors duration-300">
 
@@ -162,10 +164,145 @@
                 </form>
             </div>
         </div>
+
+        {{-- Project Team Credits Section --}}
+        @php
+            $teamGroups = [
+                [
+                    'division'    => 'Software Deployment & Machine Learning',
+                    'subtitle'    => 'Cloud Architecture, Dashboard & Decision Tree Engine',
+                    'accent'      => 'emerald',
+                    'members'     => [
+                        [
+                            'name'     => 'Muhaimin Haziq',
+                            'role'     => 'Cloud Deployment & Backend',
+                            'initials' => 'N1',
+                            'photo'    => asset('images/team/haziq.png'),
+                        ],
+                        [
+                            'name'     => 'Adib Aqeel',
+                            'role'     => 'Machine Learning & Telemetry',
+                            'initials' => 'N2',
+                            'photo'    => asset('images/team/adib.png'),
+                        ],
+                    ],
+                ],
+                [
+                    'division'    => 'Hardware & Product Mockup',
+                    'subtitle'    => 'ESP32 Sensor Integration, Actuators & Nursery Enclosure',
+                    'accent'      => 'amber',
+                    'members'     => [
+                        [
+                            'name'     => 'Adam Mauil',
+                            'role'     => 'IoT Firmware & Circuitry',
+                            'badge'    => 'Team Lead',
+                            'initials' => 'N3',
+                            'photo'    => asset('images/team/mau.png'),
+                        ],
+                        [
+                            'name'     => 'Mohamad Hanief',
+                            'role'     => 'Product Mockup & Fabrication',
+                            'initials' => 'N4',
+                            'photo'    => asset('images/team/anep.png'),
+                        ],
+                    ],
+                ],
+            ];
+        @endphp
+
+        <section aria-labelledby="credits-heading" class="w-full max-w-5xl mx-auto">
+            {{-- Section Header with Hairline Dividers --}}
+            <div class="flex items-center gap-4 mb-6">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-stone-300 dark:via-[#e8d8be]/[0.14] to-transparent"></div>
+                <div class="text-center">
+                    <span id="credits-heading" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-300/90">
+                        Project Engineering Team
+                    </span>
+                </div>
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-stone-300 dark:via-[#e8d8be]/[0.14] to-transparent"></div>
+            </div>
+
+            {{-- 2-Column Division Grid --}}
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                @foreach ($teamGroups as $group)
+                    @php
+                        $isEmerald = $group['accent'] === 'emerald';
+                    @endphp
+
+                    <div class="bg-white/80 dark:bg-[#0c1d14]/80 backdrop-blur-2xl rounded-[26px] border border-stone-200/90 dark:border-[#e8d8be]/[0.1] shadow-[0_16px_40px_-15px_rgba(68,51,34,0.1)] dark:shadow-[inset_0_1px_0_0_rgba(232,216,190,0.07),0_20px_50px_-15px_rgba(0,0,0,0.65)] p-6 transition-all duration-300">
+                        {{-- Division Header --}}
+                        <div class="flex items-start gap-3.5 pb-5 mb-5 border-b border-stone-200/80 dark:border-[#e8d8be]/[0.08]">
+                            <div class="w-10 h-10 rounded-2xl shrink-0 flex items-center justify-center border {{ $isEmerald ? 'bg-emerald-500/12 border-emerald-500/25 text-emerald-700 dark:text-emerald-300' : 'bg-amber-500/12 border-amber-500/25 text-amber-700 dark:text-amber-300' }}">
+                                @if ($isEmerald)
+                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+                                    </svg>
+                                @else
+                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25z" />
+                                    </svg>
+                                @endif
+                            </div>
+
+                            <div>
+                                <h2 class="text-[15px] font-semibold tracking-tight text-stone-900 dark:text-stone-50">
+                                    {{ $group['division'] }}
+                                </h2>
+                                <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+                                    {{ $group['subtitle'] }}
+                                </p>
+                            </div>
+                        </div>
+
+                        {{-- 2 Member Cards inside Each Division (Square Photo Top, Name & Role Below) --}}
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            @foreach ($group['members'] as $member)
+                                <div class="relative group flex flex-col items-center text-center pt-9 pb-5 px-4 rounded-[22px] bg-[#f5f0e6]/85 hover:bg-white dark:bg-[#07140d]/80 dark:hover:bg-[#0b1f14] border border-stone-200/85 dark:border-[#e8d8be]/[0.08] transition-all duration-200 hover:-translate-y-0.5">
+
+                                    {{-- Top-Left Floating Team Lead Badge (Clear of Portrait) --}}
+                                    @if (!empty($member['badge']))
+                                        <span class="absolute top-2.5 left-2.5 z-10 inline-flex items-center px-2 py-1 rounded-full text-[8.5px] leading-none font-bold uppercase tracking-wider bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/35 dark:border-rose-400/35 shadow-[0_4px_12px_-3px_rgba(244,63,94,0.45)]">
+                                            {{ $member['badge'] }}
+                                        </span>
+                                    @endif
+
+                                    {{-- Rounded-Square Portrait Frame --}}
+                                    <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-[22px] p-1.5 mb-4 bg-white dark:bg-[#0c1d14] border {{ $isEmerald ? 'border-emerald-500/30 dark:border-emerald-400/25 shadow-[0_8px_24px_-8px_rgba(16,185,129,0.28)]' : 'border-amber-500/30 dark:border-amber-400/25 shadow-[0_8px_24px_-8px_rgba(245,158,11,0.25)]' }} transition-transform duration-200 group-hover:scale-[1.02]">
+                                        <div class="w-full h-full rounded-[16px] overflow-hidden bg-white dark:bg-[#10251a] flex items-center justify-center">
+                                            <img src="{{ $member['photo'] }}"
+                                                alt="{{ $member['name'] }}"
+                                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                                                class="w-full h-full object-cover object-top">
+                                            <span style="display: none;"
+                                                class="w-full h-full items-center justify-center text-base font-bold tracking-wide {{ $isEmerald ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700 dark:text-amber-300' }}">
+                                                {{ $member['initials'] }}
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    {{-- Full Name Below --}}
+                                    <p class="text-[13px] sm:text-sm font-semibold text-stone-900 dark:text-stone-100 leading-snug">
+                                        {{ $member['name'] }}
+                                    </p>
+
+                                    {{-- Role Pill Below Name --}}
+                                    <span class="mt-2 inline-block px-3 py-1 rounded-full text-[11px] font-medium border {{ $isEmerald ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border-emerald-500/25 dark:border-emerald-400/20' : 'bg-amber-500/12 text-amber-800 dark:text-amber-300 border-amber-500/25 dark:border-amber-400/20' }}">
+                                        {{ $member['role'] }}
+                                    </span>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </section>
     </main>
 
-    <footer class="relative z-10 text-center text-[11px] text-stone-500 py-5">
-        SGG CN16 Farm &bull; Smart Coconut Seedling Automation
+    <footer class="relative z-10 w-full px-6 py-5 text-[11px] text-stone-500">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+            <span>ITT569 &bull; Smart Coconut Seedling Automation</span>
+            <span>Developed by Muhaimin</span>
+        </div>
     </footer>
 
     <script>
