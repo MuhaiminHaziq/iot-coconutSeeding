@@ -1,7 +1,25 @@
 <?php
 
 use Illuminate\Support\Str;
-use Pdo\Mysql;
+// [REMOVED]: "use Pdo\Mysql;" — removed so the file stays safe on PHP versions below 8.4
+
+// [ADDED]: Automatically find the first SSL certificate file that actually exists on the server.
+// This prevents a blank or Windows "C:\laragon\..." path from breaking TiDB Cloud SSL on Vercel.
+$sslCa = null;
+
+foreach ([
+    env('MYSQL_ATTR_SSL_CA'),               // 1. Local .env path (works on Laragon Windows)
+    base_path('certs/isrgrootx1.pem'),      // 2. Project certificate committed in Git
+    '/etc/pki/tls/certs/ca-bundle.crt',     // 3. Vercel / Amazon Linux system CA bundle
+    '/etc/ssl/certs/ca-certificates.crt',   // 4. Ubuntu / Debian system CA bundle
+    '/etc/ssl/certs/ca-bundle.crt',         // 5. Fallback Linux system CA bundle
+] as $caPath) {
+    if (is_string($caPath) && $caPath !== '' && file_exists($caPath)) {
+        $sslCa = $caPath;
+        break;
+    }
+}
+// [END ADDED]
 
 return [
 
@@ -9,12 +27,6 @@ return [
     |--------------------------------------------------------------------------
     | Default Database Connection Name
     |--------------------------------------------------------------------------
-    |
-    | Here you may specify which of the database connections below you wish
-    | to use as your default connection for database operations. This is
-    | the connection which will be utilized unless another connection
-    | is explicitly specified when you execute a query / statement.
-    |
     */
 
     'default' => env('DB_CONNECTION', 'sqlite'),
@@ -23,11 +35,6 @@ return [
     |--------------------------------------------------------------------------
     | Database Connections
     |--------------------------------------------------------------------------
-    |
-    | Below are all of the database connections defined for your application.
-    | An example configuration is provided for each database system which
-    | is supported by Laravel. You're free to add / remove connections.
-    |
     */
 
     'connections' => [
@@ -59,16 +66,11 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
+            // [CHANGED]: Use the verified $sslCa path above and check PHP 8.4+ (>= 80400) instead of 8.5+
             'options' => extension_loaded('pdo_mysql') ? array_filter([
-
-                (PHP_VERSION_ID >= 80500 ? \Pdo\Mysql::ATTR_SSL_CA : \PDO::MYSQL_ATTR_SSL_CA) => env(
-                    'MYSQL_ATTR_SSL_CA',
-                    file_exists(base_path('certs/isrgrootx1.pem'))
-                        ? base_path('certs/isrgrootx1.pem')
-                        : '/etc/ssl/certs/ca-certificates.crt'
-                ),
+                (PHP_VERSION_ID >= 80400 ? \Pdo\Mysql::ATTR_SSL_CA : \PDO::MYSQL_ATTR_SSL_CA) => $sslCa,
             ]) : [],
-
+            // [END CHANGED]
         ],
 
         'mariadb' => [
@@ -86,9 +88,11 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
+            // [CHANGED]: Replaced "Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA')" with the version-safe $sslCa fallback
             'options' => extension_loaded('pdo_mysql') ? array_filter([
-                Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
+                (PHP_VERSION_ID >= 80400 ? \Pdo\Mysql::ATTR_SSL_CA : \PDO::MYSQL_ATTR_SSL_CA) => $sslCa,
             ]) : [],
+            // [END CHANGED]
         ],
 
         'pgsql' => [
@@ -127,11 +131,6 @@ return [
     |--------------------------------------------------------------------------
     | Migration Repository Table
     |--------------------------------------------------------------------------
-    |
-    | This table keeps track of all the migrations that have already run for
-    | your application. Using this information, we can determine which of
-    | the migrations on disk haven't actually been run on the database.
-    |
     */
 
     'migrations' => [
@@ -143,11 +142,6 @@ return [
     |--------------------------------------------------------------------------
     | Redis Databases
     |--------------------------------------------------------------------------
-    |
-    | Redis is an open source, fast, and advanced key-value store that also
-    | provides a richer body of commands than a typical key-value system
-    | such as Memcached. You may define your connection settings here.
-    |
     */
 
     'redis' => [

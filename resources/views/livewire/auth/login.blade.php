@@ -1,10 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign In — Smart Coconut Nursery</title>
+    <script>
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.remove('dark');
+        } else {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        };
+
+        window.toggleTheme = function () {
+            const html = document.documentElement;
+            const isDark = !html.classList.contains('dark');
+            html.classList.toggle('dark', isDark);
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        };
+    </script>
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -13,54 +32,67 @@
         }
     </style>
 </head>
-<body class="bg-[#060d1f] text-slate-100 min-h-screen flex flex-col justify-between selection:bg-blue-500 selection:text-white relative overflow-hidden">
+<body class="bg-[#f7f3ea] dark:bg-[#06110b] text-stone-800 dark:text-stone-100 min-h-screen flex flex-col justify-between selection:bg-emerald-500 selection:text-white relative overflow-hidden transition-colors duration-300">
 
-    {{-- Deep Blue Ambient Glow Orbs --}}
-    <div class="pointer-events-none fixed inset-0 overflow-hidden">
-        <div class="absolute -top-36 left-1/2 -translate-x-1/2 w-[720px] h-[400px] rounded-full bg-gradient-to-tr from-blue-600/25 via-sky-500/15 to-transparent blur-3xl"></div>
-        <div class="absolute -bottom-36 right-1/4 w-[540px] h-[340px] rounded-full bg-gradient-to-tl from-indigo-900/40 via-blue-900/20 to-transparent blur-3xl"></div>
-    </div>
+    @include('partials.coconut-bg')
 
     {{-- Minimalist Top Bar --}}
     <header class="relative z-10 w-full px-6 py-5">
         <div class="max-w-5xl mx-auto flex items-center justify-between">
             <div class="flex items-center gap-2.5">
-                <span class="w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.8)]"></span>
-                <span class="text-xs font-semibold tracking-tight text-slate-200">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)]"></span>
+                <span class="text-xs font-semibold tracking-tight text-stone-800 dark:text-stone-200">
                     Smart Coconut Seedling IoT
                 </span>
             </div>
-            <span class="text-xs font-medium text-slate-400">
-                SGG CN16 Farm
-            </span>
+
+            <div class="flex items-center gap-3">
+                <span class="text-xs font-medium text-amber-800/80 dark:text-amber-200/70">
+                    SGG CN16 Farm
+                </span>
+
+                <button type="button"
+                        onclick="toggleTheme()"
+                        aria-label="Toggle color theme"
+                        class="inline-flex items-center gap-1.5 text-xs font-medium bg-white/80 hover:bg-white dark:bg-[#e8d8be]/[0.07] dark:hover:bg-[#e8d8be]/[0.14] text-stone-700 dark:text-stone-200 px-2.5 py-1 rounded-xl border border-stone-200/90 dark:border-[#e8d8be]/[0.12] transition cursor-pointer">
+                    <svg class="w-3.5 h-3.5 text-amber-300 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+                    </svg>
+                    <svg class="w-3.5 h-3.5 text-emerald-700 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+                    </svg>
+                </button>
+            </div>
         </div>
     </header>
 
-    {{-- Main Centered Dark Frosted Card --}}
+    {{-- Main Centered Frosted Coconut Card --}}
     <main class="relative z-10 flex-1 flex items-center justify-center px-4 py-8">
         <div class="w-full max-w-[400px]">
-            <div class="bg-[#0d1930]/80 backdrop-blur-2xl rounded-[28px] border border-white/[0.08] shadow-[0_25px_70px_-15px_rgba(0,0,0,0.7)] p-8 sm:p-10">
+            <div class="bg-white/85 dark:bg-[#0c1d14]/85 backdrop-blur-2xl rounded-[28px] border border-stone-200/90 dark:border-[#e8d8be]/[0.1] shadow-[0_24px_60px_-15px_rgba(68,51,34,0.14)] dark:shadow-[inset_0_1px_0_0_rgba(232,216,190,0.08),0_25px_70px_-15px_rgba(0,0,0,0.75)] p-8 sm:p-10 transition-colors duration-300">
 
-                {{-- Apple Squircle App Icon & Title --}}
+                {{-- Coconut Palm Squircle Icon & Title --}}
                 <div class="flex flex-col items-center text-center mb-8">
-                    <div class="w-16 h-16 rounded-[18px] bg-gradient-to-b from-blue-500 to-blue-700 shadow-[0_12px_28px_-5px_rgba(37,99,235,0.55)] flex items-center justify-center mb-5 ring-1 ring-white/15">
-                        <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z" />
+                    <div class="w-16 h-16 rounded-[18px] bg-gradient-to-b from-emerald-500 to-emerald-800 shadow-[0_12px_28px_-5px_rgba(16,185,129,0.45)] flex items-center justify-center mb-5 ring-1 ring-amber-200/30">
+                        <svg class="w-8 h-8 text-amber-50" fill="none" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V10m-4 11h8M12 10c0-3.5-2.5-6-6.5-6.5M12 10c0-3.5 2.5-6 6.5-6.5M12 10c-2.5-1.5-5.5-1-8 1.5M12 10c2.5-1.5 5.5-1 8 1.5" />
+                            <circle cx="10.2" cy="12.2" r="1.4" fill="currentColor" stroke="none" />
+                            <circle cx="13.8" cy="12.2" r="1.4" fill="currentColor" stroke="none" />
                         </svg>
                     </div>
 
-                    <h1 class="text-[24px] font-semibold tracking-[-0.02em] text-white">
-                        Nursery Control
+                    <h1 class="text-[24px] font-semibold tracking-[-0.02em] text-stone-900 dark:text-stone-50">
+                        Coconut Nursery Control
                     </h1>
-                    <p class="text-[14px] text-slate-400 mt-1 leading-relaxed">
+                    <p class="text-[14px] text-stone-500 dark:text-stone-400 mt-1 leading-relaxed">
                         Sign in with your operator ID to manage sensors &amp; actuators.
                     </p>
                 </div>
 
                 {{-- Error Alert Pill --}}
                 @if ($errors->any())
-                    <div class="mb-6 flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-rose-950/60 border border-rose-500/30 text-[13px] text-rose-300 font-medium">
-                        <svg class="w-4 h-4 shrink-0 text-rose-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <div class="mb-6 flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-500/30 text-[13px] text-rose-700 dark:text-rose-300 font-medium">
+                        <svg class="w-4 h-4 shrink-0 text-rose-500 dark:text-rose-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
                         </svg>
                         <span>{{ $errors->first() }}</span>
@@ -73,7 +105,7 @@
 
                     {{-- Username Field --}}
                     <div>
-                        <label for="name" class="block text-[12px] font-medium text-slate-300 mb-1.5 ml-1">
+                        <label for="name" class="block text-[12px] font-medium text-stone-700 dark:text-stone-300 mb-1.5 ml-1">
                             Operator Username
                         </label>
                         <input type="text"
@@ -84,12 +116,12 @@
                                autofocus
                                autocomplete="username"
                                placeholder="admin"
-                               class="w-full h-12 px-4 rounded-2xl bg-[#070f20]/90 border border-white/[0.1] text-[15px] text-white placeholder-slate-500 transition-all duration-200 focus:bg-[#09142b] focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-500/20">
+                               class="w-full h-12 px-4 rounded-2xl bg-[#f5f0e6] dark:bg-[#07140d]/90 border border-stone-300/90 dark:border-[#e8d8be]/[0.12] text-[15px] text-stone-900 dark:text-stone-100 placeholder-stone-400 dark:placeholder-stone-500 transition-all duration-200 focus:bg-white dark:focus:bg-[#091b12] focus:border-emerald-600 dark:focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-500/20">
                     </div>
 
                     {{-- Password Field with Toggle --}}
                     <div>
-                        <label for="password" class="block text-[12px] font-medium text-slate-300 mb-1.5 ml-1">
+                        <label for="password" class="block text-[12px] font-medium text-stone-700 dark:text-stone-300 mb-1.5 ml-1">
                             Password
                         </label>
                         <div class="relative">
@@ -99,12 +131,12 @@
                                    required
                                    autocomplete="current-password"
                                    placeholder="••••••••"
-                                   class="w-full h-12 pl-4 pr-11 rounded-2xl bg-[#070f20]/90 border border-white/[0.1] text-[15px] text-white placeholder-slate-500 transition-all duration-200 focus:bg-[#09142b] focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-500/20">
+                                   class="w-full h-12 pl-4 pr-11 rounded-2xl bg-[#f5f0e6] dark:bg-[#07140d]/90 border border-stone-300/90 dark:border-[#e8d8be]/[0.12] text-[15px] text-stone-900 dark:text-stone-100 placeholder-stone-400 dark:placeholder-stone-500 transition-all duration-200 focus:bg-white dark:focus:bg-[#091b12] focus:border-emerald-600 dark:focus:border-emerald-500 focus:outline-none focus:ring-4 focus:ring-emerald-500/20">
 
                             <button type="button"
                                     onclick="togglePassword()"
                                     aria-label="Toggle password visibility"
-                                    class="absolute inset-y-0 right-0 px-3.5 flex items-center text-slate-400 hover:text-white transition cursor-pointer">
+                                    class="absolute inset-y-0 right-0 px-3.5 flex items-center text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100 transition cursor-pointer">
                                 <svg id="eye-open" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -120,6 +152,41 @@
                     <div class="pt-2">
                         <button type="submit"
                                 id="submit-btn"
-                                class="w-full h-12 rounded-2xl bg-blue-600 hover:bg-blue-500 active:scale-[0.99] text-white text-[15px] font-medium tracking-[-0.01em] shadow-[0_8px_24px_-4px_rgba(37,99,235,0.55)] transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer">
+                                class="w-full h-12 rounded-2xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white text-[15px] font-medium tracking-[-0.01em] shadow-[0_8px_24px_-4px_rgba(16,185,129,0.45)] transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer">
                             <span>Continue</span>
-                            <svg class="w-4
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer class="relative z-10 text-center text-[11px] text-stone-500 py-5">
+        SGG CN16 Farm &bull; Smart Coconut Seedling Automation
+    </footer>
+
+    <script>
+        function togglePassword() {
+            const input = document.getElementById('password');
+            const eyeOpen = document.getElementById('eye-open');
+            const eyeClosed = document.getElementById('eye-closed');
+            const isHidden = input.type === 'password';
+            input.type = isHidden ? 'text' : 'password';
+            eyeOpen.classList.toggle('hidden', isHidden);
+            eyeClosed.classList.toggle('hidden', !isHidden);
+        }
+
+        function handleSubmit(form) {
+            const btn = form.querySelector('#submit-btn');
+            if (btn) {
+                btn.disabled = true;
+                btn.classList.add('opacity-75', 'cursor-wait');
+                btn.querySelector('span').textContent = 'Signing in...';
+            }
+        }
+    </script>
+</body>
+</html>
