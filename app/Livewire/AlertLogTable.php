@@ -8,6 +8,8 @@ use Livewire\Component;
 
 class AlertLogTable extends Component
 {
+    public bool $standalone = false;
+
     public function resolveAlert(int $alertId): void
     {
         SystemAlert::where('id', $alertId)->update(['is_resolved' => true]);

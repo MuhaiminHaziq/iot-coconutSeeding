@@ -15,4 +15,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', function () {
         return view('dashboard'); // Use view('welcome') if your dashboard is in welcome.blade.php
     })->name('dashboard');
+
+    Route::view('/telemetry', 'telemetry')->name('telemetry');
+    Route::view('/alerts', 'alerts')->name('alerts');
 });

@@ -75,79 +75,79 @@
     </div>
 
     {{-- 4 Sensor KPI Cards --}}
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
         {{-- Soil Moisture --}}
-        <div class="group bg-white/85 hover:bg-white dark:bg-[#0c1d14]/80 dark:hover:bg-[#10251a]/85 backdrop-blur-2xl rounded-[24px] border border-stone-200/90 hover:border-teal-500/40 dark:border-[#e8d8be]/[0.09] dark:hover:border-teal-400/30 shadow-[0_12px_32px_-12px_rgba(68,51,34,0.08)] dark:shadow-[inset_0_1px_0_0_rgba(232,216,190,0.07),0_18px_40px_-15px_rgba(0,0,0,0.6)] p-6 transition-all duration-300">
-            <div class="flex items-center justify-between">
+        <div class="group bg-white/85 hover:bg-white dark:bg-[#0c1d14]/80 dark:hover:bg-[#10251a]/85 backdrop-blur-2xl rounded-[24px] border border-stone-200/90 hover:border-teal-500/40 dark:border-[#e8d8be]/[0.09] dark:hover:border-teal-400/30 shadow-[0_12px_32px_-12px_rgba(68,51,34,0.08)] dark:shadow-[inset_0_1px_0_0_rgba(232,216,190,0.07),0_18px_40px_-15px_rgba(0,0,0,0.6)] p-4 sm:p-6 transition-all duration-300">
+            <div class="flex items-start sm:items-center justify-between gap-2">
                 <p class="text-xs font-medium tracking-wide text-stone-500 dark:text-stone-400">Soil Moisture</p>
-                <span class="w-8 h-8 rounded-xl bg-teal-500/12 border border-teal-500/25 dark:border-teal-400/25 flex items-center justify-center text-teal-700 dark:text-teal-300">
+                <span class="w-8 h-8 shrink-0 rounded-xl bg-teal-500/12 border border-teal-500/25 dark:border-teal-400/25 flex items-center justify-center text-teal-700 dark:text-teal-300">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a7.5 7.5 0 007.5-7.5c0-4.142-7.5-11.25-7.5-11.25S4.5 9.358 4.5 13.5A7.5 7.5 0 0012 21z" />
                     </svg>
                 </span>
             </div>
-            <p class="text-3xl font-semibold tracking-tight tabular-nums text-stone-900 dark:text-stone-50 mt-3">
-                {{ number_format($soil, 1) }}<span class="text-lg font-normal text-stone-400 ml-0.5">%</span>
+            <p class="text-2xl sm:text-3xl font-semibold tracking-tight tabular-nums text-stone-900 dark:text-stone-50 mt-3">
+                {{ number_format($soil, 1) }}<span class="text-base sm:text-lg font-normal text-stone-400 ml-0.5">%</span>
             </p>
-            <span class="inline-block mt-3.5 px-2.5 py-0.5 rounded-lg border text-[11px] font-medium {{ $soilBadge[1] }}">
+            <span class="inline-block mt-3.5 px-2.5 py-0.5 rounded-lg border text-[10px] sm:text-[11px] font-medium text-center leading-tight {{ $soilBadge[1] }}">
                 {{ $soilBadge[0] }}
             </span>
         </div>
 
         {{-- Ambient Temperature --}}
-        <div class="group bg-white/85 hover:bg-white dark:bg-[#0c1d14]/80 dark:hover:bg-[#10251a]/85 backdrop-blur-2xl rounded-[24px] border border-stone-200/90 hover:border-amber-500/40 dark:border-[#e8d8be]/[0.09] dark:hover:border-amber-400/30 shadow-[0_12px_32px_-12px_rgba(68,51,34,0.08)] dark:shadow-[inset_0_1px_0_0_rgba(232,216,190,0.07),0_18px_40px_-15px_rgba(0,0,0,0.6)] p-6 transition-all duration-300">
-            <div class="flex items-center justify-between">
+        <div class="group bg-white/85 hover:bg-white dark:bg-[#0c1d14]/80 dark:hover:bg-[#10251a]/85 backdrop-blur-2xl rounded-[24px] border border-stone-200/90 hover:border-amber-500/40 dark:border-[#e8d8be]/[0.09] dark:hover:border-amber-400/30 shadow-[0_12px_32px_-12px_rgba(68,51,34,0.08)] dark:shadow-[inset_0_1px_0_0_rgba(232,216,190,0.07),0_18px_40px_-15px_rgba(0,0,0,0.6)] p-4 sm:p-6 transition-all duration-300">
+            <div class="flex items-start sm:items-center justify-between gap-2">
                 <p class="text-xs font-medium tracking-wide text-stone-500 dark:text-stone-400">Ambient Temperature</p>
-                <span class="w-8 h-8 rounded-xl bg-amber-500/12 border border-amber-500/25 dark:border-amber-400/25 flex items-center justify-center text-amber-700 dark:text-amber-300">
+                <span class="w-8 h-8 shrink-0 rounded-xl bg-amber-500/12 border border-amber-500/25 dark:border-amber-400/25 flex items-center justify-center text-amber-700 dark:text-amber-300">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v10.5m0 0a3 3 0 100 6 3 3 0 000-6zm0-10.5a1.5 1.5 0 00-1.5 1.5v9.126a4.5 4.5 0 103 0V4.5A1.5 1.5 0 0012 3z" />
                     </svg>
                 </span>
             </div>
-            <p class="text-3xl font-semibold tracking-tight tabular-nums text-stone-900 dark:text-stone-50 mt-3">
-                {{ number_format($temp, 1) }}<span class="text-lg font-normal text-stone-400 ml-0.5">°C</span>
+            <p class="text-2xl sm:text-3xl font-semibold tracking-tight tabular-nums text-stone-900 dark:text-stone-50 mt-3">
+                {{ number_format($temp, 1) }}<span class="text-base sm:text-lg font-normal text-stone-400 ml-0.5">°C</span>
             </p>
-            <span class="inline-block mt-3.5 px-2.5 py-0.5 rounded-lg border text-[11px] font-medium {{ $tempBadge[1] }}">
+            <span class="inline-block mt-3.5 px-2.5 py-0.5 rounded-lg border text-[10px] sm:text-[11px] font-medium text-center leading-tight {{ $tempBadge[1] }}">
                 {{ $tempBadge[0] }}
             </span>
         </div>
 
         {{-- Air Humidity --}}
-        <div class="group bg-white/85 hover:bg-white dark:bg-[#0c1d14]/80 dark:hover:bg-[#10251a]/85 backdrop-blur-2xl rounded-[24px] border border-stone-200/90 hover:border-emerald-500/40 dark:border-[#e8d8be]/[0.09] dark:hover:border-emerald-400/30 shadow-[0_12px_32px_-12px_rgba(68,51,34,0.08)] dark:shadow-[inset_0_1px_0_0_rgba(232,216,190,0.07),0_18px_40px_-15px_rgba(0,0,0,0.6)] p-6 transition-all duration-300">
-            <div class="flex items-center justify-between">
+        <div class="group bg-white/85 hover:bg-white dark:bg-[#0c1d14]/80 dark:hover:bg-[#10251a]/85 backdrop-blur-2xl rounded-[24px] border border-stone-200/90 hover:border-emerald-500/40 dark:border-[#e8d8be]/[0.09] dark:hover:border-emerald-400/30 shadow-[0_12px_32px_-12px_rgba(68,51,34,0.08)] dark:shadow-[inset_0_1px_0_0_rgba(232,216,190,0.07),0_18px_40px_-15px_rgba(0,0,0,0.6)] p-4 sm:p-6 transition-all duration-300">
+            <div class="flex items-start sm:items-center justify-between gap-2">
                 <p class="text-xs font-medium tracking-wide text-stone-500 dark:text-stone-400">Air Humidity</p>
-                <span class="w-8 h-8 rounded-xl bg-emerald-500/12 border border-emerald-500/25 dark:border-emerald-400/25 flex items-center justify-center text-emerald-700 dark:text-emerald-300">
+                <span class="w-8 h-8 shrink-0 rounded-xl bg-emerald-500/12 border border-emerald-500/25 dark:border-emerald-400/25 flex items-center justify-center text-emerald-700 dark:text-emerald-300">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
                     </svg>
                 </span>
             </div>
-            <p class="text-3xl font-semibold tracking-tight tabular-nums text-stone-900 dark:text-stone-50 mt-3">
-                {{ number_format($hum, 1) }}<span class="text-lg font-normal text-stone-400 ml-0.5">%</span>
+            <p class="text-2xl sm:text-3xl font-semibold tracking-tight tabular-nums text-stone-900 dark:text-stone-50 mt-3">
+                {{ number_format($hum, 1) }}<span class="text-base sm:text-lg font-normal text-stone-400 ml-0.5">%</span>
             </p>
-            <span class="inline-block mt-3.5 px-2.5 py-0.5 rounded-lg border text-[11px] font-medium {{ $humBadge[1] }}">
+            <span class="inline-block mt-3.5 px-2.5 py-0.5 rounded-lg border text-[10px] sm:text-[11px] font-medium text-center leading-tight {{ $humBadge[1] }}">
                 {{ $humBadge[0] }}
             </span>
         </div>
 
         {{-- Rain Status --}}
-        <div class="group bg-white/85 hover:bg-white dark:bg-[#0c1d14]/80 dark:hover:bg-[#10251a]/85 backdrop-blur-2xl rounded-[24px] border border-stone-200/90 hover:border-lime-600/40 dark:border-[#e8d8be]/[0.09] dark:hover:border-lime-400/30 shadow-[0_12px_32px_-12px_rgba(68,51,34,0.08)] dark:shadow-[inset_0_1px_0_0_rgba(232,216,190,0.07),0_18px_40px_-15px_rgba(0,0,0,0.6)] p-6 transition-all duration-300">
-            <div class="flex items-center justify-between">
+        <div class="group bg-white/85 hover:bg-white dark:bg-[#0c1d14]/80 dark:hover:bg-[#10251a]/85 backdrop-blur-2xl rounded-[24px] border border-stone-200/90 hover:border-lime-600/40 dark:border-[#e8d8be]/[0.09] dark:hover:border-lime-400/30 shadow-[0_12px_32px_-12px_rgba(68,51,34,0.08)] dark:shadow-[inset_0_1px_0_0_rgba(232,216,190,0.07),0_18px_40px_-15px_rgba(0,0,0,0.6)] p-4 sm:p-6 transition-all duration-300">
+            <div class="flex items-start sm:items-center justify-between gap-2">
                 <p class="text-xs font-medium tracking-wide text-stone-500 dark:text-stone-400">Rain Status</p>
-                <span class="w-8 h-8 rounded-xl bg-lime-500/12 border border-lime-600/25 dark:border-lime-400/25 flex items-center justify-center text-lime-700 dark:text-lime-300">
+                <span class="w-8 h-8 shrink-0 rounded-xl bg-lime-500/12 border border-lime-600/25 dark:border-lime-400/25 flex items-center justify-center text-lime-700 dark:text-lime-300">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z" />
                     </svg>
                 </span>
             </div>
-            <p class="text-3xl font-semibold tracking-tight text-stone-900 dark:text-stone-50 mt-3">
+            <p class="text-2xl sm:text-3xl font-semibold tracking-tight text-stone-900 dark:text-stone-50 mt-3">
                 @if (!$latestLog)
                     --
                 @else
                     {{ $latestLog->rain_status === 1 ? 'Rain' : 'Clear' }}
                 @endif
             </p>
-            <span class="inline-block mt-3.5 px-2.5 py-0.5 rounded-lg border border-stone-200 dark:border-[#e8d8be]/[0.1] bg-[#f3ede0] dark:bg-[#e8d8be]/[0.05] text-[11px] font-medium text-stone-700 dark:text-stone-300">
+            <span class="inline-block mt-3.5 px-2.5 py-0.5 rounded-lg border border-stone-200 dark:border-[#e8d8be]/[0.1] bg-[#f3ede0] dark:bg-[#e8d8be]/[0.05] text-[10px] sm:text-[11px] font-medium text-center leading-tight text-stone-700 dark:text-stone-300">
                 Roof {{ $roofOpen ? 'Open' : 'Closed' }}
             </span>
         </div>
@@ -228,11 +228,11 @@
                                 label: 'Soil Moisture',
                                 unit: '%',
                                 data: data.moisture,
-                                borderColor: '#14b8a6',
+                                borderColor: '#38bdf8',
                                 backgroundColor: makeAreaGradient(
-                                    'rgba(20, 184, 166, 0.38)',
-                                    'rgba(20, 184, 166, 0.12)',
-                                    'rgba(20, 184, 166, 0.0)'
+                                    'rgba(56, 189, 248, 0.38)',
+                                    'rgba(56, 189, 248, 0.12)',
+                                    'rgba(56, 189, 248, 0.0)'
                                 ),
                                 borderWidth: 2,
                                 fill: true,
@@ -240,7 +240,7 @@
                                 cubicInterpolationMode: 'monotone',
                                 pointRadius: 0,
                                 pointHoverRadius: 5,
-                                pointHoverBackgroundColor: '#14b8a6',
+                                pointHoverBackgroundColor: '#38bdf8',
                                 pointHoverBorderColor: palette.pointBorder,
                                 pointHoverBorderWidth: 2
                             },
@@ -302,10 +302,10 @@
                                     color: palette.legend,
                                     usePointStyle: true,
                                     pointStyle: 'rectRounded',
-                                    boxWidth: 9,
-                                    boxHeight: 9,
-                                    padding: 20,
-                                    font: { size: 12, weight: '500' }
+                                    boxWidth: 8,
+                                    boxHeight: 8,
+                                    padding: 14,
+                                    font: { size: 11, weight: '500' }
                                 }
                             },
                             tooltip: {
@@ -334,11 +334,11 @@
                                 grid: { display: false },
                                 ticks: {
                                     color: palette.tick,
-                                    font: { size: 11 },
+                                    font: { size: 10 },
                                     maxRotation: 0,
                                     autoSkip: true,
-                                    maxTicksLimit: 8,
-                                    padding: 8
+                                    maxTicksLimit: 5,
+                                    padding: 4
                                 }
                             },
                             y: {
@@ -351,9 +351,9 @@
                                 },
                                 ticks: {
                                     color: palette.tick,
-                                    font: { size: 11 },
+                                    font: { size: 10 },
                                     stepSize: 25,
-                                    padding: 10
+                                    padding: 4
                                 }
                             }
                         }
@@ -407,7 +407,7 @@
          x-on:theme-changed.window="updateTheme($event.detail.isDark)">
 
         {{-- Header Bar with Interactive Filter --}}
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-6 py-5 border-b border-stone-200/80 dark:border-[#e8d8be]/[0.09]">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-4 py-4 sm:px-6 sm:py-5 border-b border-stone-200/80 dark:border-[#e8d8be]/[0.09]">
             <div>
                 <h3 class="text-base font-semibold text-stone-900 dark:text-stone-50">Microclimate Trend</h3>
                 <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">Showing real-time nursery telemetry (Last 10 Readings)</p>
@@ -427,9 +427,9 @@
         </div>
 
         {{-- Area Chart Canvas --}}
-        <div class="p-6">
-            <div class="relative h-72">
-                <canvas x-ref="canvas"></canvas>
+        <div class="px-2 py-4 sm:p-6">
+            <div class="relative h-80 sm:h-72 w-full">
+                <canvas class="block w-full" x-ref="canvas"></canvas>
 
                 <div x-show="!hasData"
                      class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
@@ -450,51 +450,6 @@
             </div>
         </div>
 
-        <div class="overflow-x-auto rounded-2xl border border-stone-200/90 dark:border-[#e8d8be]/[0.08] bg-[#faf7f0]/80 dark:bg-[#07140d]/65">
-            <table class="w-full text-left border-collapse">
-                <thead>
-                    <tr class="border-b border-stone-200/90 dark:border-[#e8d8be]/[0.09] bg-[#f3ede0]/80 dark:bg-[#e8d8be]/[0.03] text-[11px] font-semibold text-stone-500 dark:text-stone-400 uppercase tracking-wider">
-                        <th class="py-3.5 px-4">Time</th>
-                        <th class="py-3.5 px-4">Soil</th>
-                        <th class="py-3.5 px-4">Temp</th>
-                        <th class="py-3.5 px-4">Humidity</th>
-                        <th class="py-3.5 px-4">Rain</th>
-                        <th class="py-3.5 px-4">ML Regime</th>
-                        <th class="py-3.5 px-4">Actuators (A/B/C/D/E)</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-stone-200/70 dark:divide-[#e8d8be]/[0.06] text-sm">
-                    @if ($recentLogs->isEmpty())
-                        <tr>
-                            <td colspan="7" class="py-10 px-4 text-center text-sm text-stone-500">
-                                No sensor readings recorded yet. Waiting for ESP32 telemetry...
-                            </td>
-                        </tr>
-                    @else
-                        @foreach ($recentLogs as $log)
-                            <tr class="hover:bg-stone-200/40 dark:hover:bg-[#e8d8be]/[0.03] transition">
-                                <td class="py-3.5 px-4 text-stone-500 dark:text-stone-400 tabular-nums">{{ $log->created_at->format('H:i:s') }}</td>
-                                <td class="py-3.5 px-4 font-semibold text-stone-900 dark:text-stone-100 tabular-nums">{{ number_format($log->soil_moisture, 1) }}%</td>
-                                <td class="py-3.5 px-4 font-semibold text-stone-900 dark:text-stone-100 tabular-nums">{{ number_format($log->temperature, 1) }}°C</td>
-                                <td class="py-3.5 px-4 font-semibold text-stone-900 dark:text-stone-100 tabular-nums">{{ number_format($log->humidity, 1) }}%</td>
-                                <td class="py-3.5 px-4 text-stone-700 dark:text-stone-300">{{ $log->rain_status === 1 ? 'Rain' : 'Clear' }}</td>
-                                <td class="py-3.5 px-4">
-                                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-medium bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 dark:border-emerald-400/25">
-                                        {{ $log->ml_regime }}
-                                    </span>
-                                </td>
-                                <td class="py-3.5 px-4 font-mono text-xs text-stone-600 dark:text-stone-400">
-                                    {{ (int) $log->pump_a }} /
-                                    {{ (int) $log->mist_b }} /
-                                    {{ (int) $log->fan_c }} /
-                                    {{ (int) $log->lamp_d }} /
-                                    {{ $log->roof_e ? 'Open' : 'Closed' }}
-                                </td>
-                            </tr>
-                        @endforeach
-                    @endif
-                </tbody>
-            </table>
-        </div>
+        <livewire:recent-telemetry-table :standalone="true" :key="'dashboard-telemetry-table'" />
     </div>
 </div>
