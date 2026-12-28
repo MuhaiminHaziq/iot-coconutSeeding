@@ -6,6 +6,8 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class AuthController extends Controller
@@ -26,14 +28,27 @@ class AuthController extends Controller
             'password' => ['required', 'string'],
         ]);
 
+        $throttleKey = Str::transliterate(Str::lower($credentials['name']).'|'.$request->ip());
+
+        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
+            $seconds = RateLimiter::availableIn($throttleKey);
+
+            return back()
+                ->withErrors(['name' => "Too many login attempts. Please try again in {$seconds} seconds."])
+                ->onlyInput('name');
+        }
+
         $user = User::where('name', $credentials['name'])->first();
 
         if ($user && $user->password === $credentials['password']) {
+            RateLimiter::clear($throttleKey);
             Auth::login($user);
             $request->session()->regenerate();
 
             return redirect()->intended(route('dashboard'));
         }
+
+        RateLimiter::hit($throttleKey, 60);
 
         return back()
             ->withErrors(['name' => 'Invalid username or password.'])
