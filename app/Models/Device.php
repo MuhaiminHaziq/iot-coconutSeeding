@@ -22,17 +22,30 @@ class Device extends Model
         'manual_lamp_d',
         'manual_roof_e',
         'last_seen_at',
+        'wifi_ssid',
+        'wifi_rssi',
+        'wifi_scan_results',
+        'pending_wifi_ssid',
+        'pending_wifi_password',
+        'wifi_update_status',
+    ];
+
+    protected $hidden = [
+        'pending_wifi_password',
     ];
 
     protected function casts(): array
     {
         return [
-            'manual_pump_a' => 'boolean',
-            'manual_mist_b' => 'boolean',
-            'manual_fan_c'  => 'boolean',
-            'manual_lamp_d' => 'boolean',
-            'manual_roof_e' => 'boolean',
-            'last_seen_at'  => 'datetime',
+            'manual_pump_a'         => 'boolean',
+            'manual_mist_b'         => 'boolean',
+            'manual_fan_c'          => 'boolean',
+            'manual_lamp_d'         => 'boolean',
+            'manual_roof_e'         => 'boolean',
+            'last_seen_at'          => 'datetime',
+            'wifi_rssi'             => 'integer',
+            'wifi_scan_results'     => 'array',
+            'pending_wifi_password' => 'encrypted',
         ];
     }
 
