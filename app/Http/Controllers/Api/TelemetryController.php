@@ -19,11 +19,18 @@ class TelemetryController extends Controller
         }
 
         $validated = $request->validate([
-            'device_id'     => 'nullable|integer|exists:devices,id',
-            'temperature'   => 'required|numeric|between:-10,80',
-            'humidity'      => 'required|numeric|between:0,100',
-            'soil_moisture' => 'required|numeric|between:0,100',
-            'rain_status'   => 'required|integer|in:0,1',
+            'device_id'            => 'nullable|integer|exists:devices,id',
+            'temperature'          => 'required|numeric|between:-10,80',
+            'humidity'             => 'required|numeric|between:0,100',
+            'soil_moisture'        => 'required|numeric|between:0,100',
+            'rain_status'          => 'required|integer|in:0,1',
+            'wifi_ssid'            => 'nullable|string|max:64',
+            'wifi_rssi'            => 'nullable|integer|between:-120,0',
+            'wifi_networks'        => 'nullable|array|max:20',
+            'wifi_networks.*.ssid' => 'required_with:wifi_networks|string|max:64',
+            'wifi_networks.*.rssi' => 'nullable|integer|between:-120,0',
+            'wifi_networks.*.open' => 'nullable|boolean',
+            'wifi_apply_status'    => 'nullable|string|in:applied,failed',
         ]);
 
         // 1. Locate device (defaults to first registered device if device_id is omitted)
@@ -38,10 +45,27 @@ class TelemetryController extends Controller
             ], 422);
         }
 
-        // 2. Update heartbeat so Device::isOnline() returns true on your dashboard
-        $device->update([
+        // 2. Update heartbeat and optional Wi-Fi status/scan data
+        $deviceUpdate = [
             'last_seen_at' => now(),
-        ]);
+        ];
+
+        if (array_key_exists('wifi_ssid', $validated) && $validated['wifi_ssid'] !== null && $validated['wifi_ssid'] !== '') {
+            $deviceUpdate['wifi_ssid'] = $validated['wifi_ssid'];
+        }
+        if (array_key_exists('wifi_rssi', $validated) && $validated['wifi_rssi'] !== null) {
+            $deviceUpdate['wifi_rssi'] = (int) $validated['wifi_rssi'];
+        }
+        if (array_key_exists('wifi_networks', $validated) && is_array($validated['wifi_networks'])) {
+            $deviceUpdate['wifi_scan_results'] = array_values($validated['wifi_networks']);
+        }
+        if (! empty($validated['wifi_apply_status'])) {
+            $deviceUpdate['wifi_update_status']    = $validated['wifi_apply_status'];
+            $deviceUpdate['pending_wifi_ssid']     = null;
+            $deviceUpdate['pending_wifi_password'] = null;
+        }
+
+        $device->update($deviceUpdate);
 
         $temperature  = (float) $validated['temperature'];
         $humidity     = (float) $validated['humidity'];
@@ -88,8 +112,8 @@ class TelemetryController extends Controller
         // 6. Sync SystemAlerts (create new unresolved alerts & auto-resolve cleared ones)
         $this->syncAlerts($device->id, $log->id, $temperature, $humidity, $soilMoisture, $rainStatus);
 
-        // 7. Return clean 0/1 commands back to the ESP32
-        return response()->json([
+        // 7. Return clean 0/1 commands back to the ESP32 (+ optional queued Wi-Fi switch)
+        $responsePayload = [
             'status'       => 'success',
             'log_id'       => $log->id,
             'control_mode' => $device->control_mode,
@@ -101,7 +125,23 @@ class TelemetryController extends Controller
                 'lamp_d' => $log->lamp_d ? 1 : 0,
                 'roof_e' => $log->roof_e ? 1 : 0,
             ],
-        ], 201);
+        ];
+
+        if ($device->wifi_update_status === 'pending' && ! empty($device->pending_wifi_ssid)) {
+            $pendingPassword = '';
+            try {
+                $pendingPassword = (string) ($device->pending_wifi_password ?? '');
+            } catch (\Throwable) {
+                $pendingPassword = '';
+            }
+
+            $responsePayload['wifi_command'] = [
+                'ssid'     => $device->pending_wifi_ssid,
+                'password' => $pendingPassword,
+            ];
+        }
+
+        return response()->json($responsePayload, 201);
     }
 
     private function syncAlerts(
